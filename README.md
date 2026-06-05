@@ -40,6 +40,17 @@ Menggunakan file video:
 python main.py --source videos/sample.mp4
 ```
 
+Menggunakan RTSP Stream (kamera IP/CCTV):
+
+```bash
+python main.py --source "rtsp://username:password@192.168.1.100:554/stream"
+```
+
+Opsi tambahan untuk RTSP:
+- `--rtsp-transport tcp` (default): Lebih andal dan stabil, disarankan untuk sebagian besar jaringan.
+- `--rtsp-transport udp`: Latensi lebih rendah, cocok untuk jaringan LAN internal yang tidak banyak hambatan.
+- `--rtsp-reconnect 10`: Maksimal mencoba *reconnect* sebanyak 10 kali jika koneksi tiba-tiba terputus.
+
 Menampilkan debug motion mask:
 
 ```bash
@@ -56,11 +67,14 @@ python main.py --roi-x 420 --roi-y 220 --roi-width 120 --roi-height 100 --min-ar
 
 Konfigurasi default ada di `config.py`.
 
-- `video_source`: `0` untuk webcam default, atau path video.
+- `video_source`: `0` untuk webcam default, path video, atau URL RTSP (bisa diatur via `.env` `VIDEO_SOURCE`).
 - `FrameConfig`: ukuran frame tampilan.
 - `RoiConfig`: posisi dan ukuran ROI.
 - `SensorConfig`: threshold, minimal changed area, blur, dan mode background subtraction.
 - `DisplayConfig`: nama window, debug mask, dan tombol keluar.
+- `RtspConfig`: batas percobaan reconnect, delay, timeout koneksi, dan protokol transport (tcp/udp).
+- `ApiConfig`: integrasi dengan backend Laravel untuk mencatat sesi produksi (via `.env`).
+- `RealtimeConfig`: streaming interval heartbeat untuk live monitoring di dashboard (via `.env`).
 
 ## Struktur
 
